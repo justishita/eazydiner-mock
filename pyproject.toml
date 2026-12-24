@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "eazydiner-mock"
+version = "0.1.0"
+description = "Mock EazyDiner MCP server backed by a FastAPI service"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.168.4",
+    "fastmcp==3.4.17",
+    "httpx==0.29.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "uvicorn==0.58.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "ruff==0.17.8",
+    "mypy==2.5.0",
+]
+
+[project.scripts]
+eazydiner-mcp = "eazydiner_mock.mcp_server.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/eazydiner_mock"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+packages = ["eazydiner_mock"]
+mypy_path = "src"
