@@ -1,0 +1,14 @@
+[
+  {
+    "user_id": "USR-001",
+    "name": "Aarav Sharma",
+    "phone": "+91-9000000001",
+    "api_token": "demo-token-1"
+  },
+  {
+    "user_id": "USR-002",
+    "name": "Diya Nair",
+    "phone": "+91-9000000002",
+    "api_token": "demo-token-2"
+  }
+]
